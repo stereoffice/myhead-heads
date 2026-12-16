@@ -1,8 +1,17 @@
 # MyHead head library
 
-1480 heads from 16 public databases, compiled for MyHead (https://gopeek.app/myhead/): 600 directions, 192 taps at 48 kHz per head. Each database keeps its own licence and must be credited as below. Only databases whose licence allows redistribution are here; MyHead links to the others.
+1,480 heads from 16 public databases, prepared for MyHead (https://gopeek.app/myhead/). Each database keeps its own licence and must be credited as below. Only databases whose licence allows redistribution are here; MyHead links to the others.
 
-Each library is cut into parts (`<id>.myheads.000`, `.001`…) that MyHead joins again; `index.json` lists them.
+## How it is laid out (v2/)
+
+MyHead does not download whole libraries any more. The analysis of every head was computed once, in advance, with MyHead's own engine:
+
+- `v2/index.json`: the heads (name, database, family, measurement directions, head size when its database publishes one), the families and the databases' credits.
+- `v2/feat/reps.bin.gz`: the analysis of one representative head per family (100 families, 1.6 MB). A test starts with these.
+- `v2/feat/c000.bin.gz` … `c099.bin.gz`: the analysis of the other heads of each family (22 MB in all). They arrive in the background during the test, most plausible families first, and are kept on the device.
+- `v2/ir/c000.bin` …: the head-related impulse responses of each family, raw (48 kHz, 192 taps, 16-bit, both ears per direction). MyHead reads only what it needs with HTTP range requests: one direction per test sound, and the whole head chosen at the end.
+
+Analysis records: 41,600 spectral-slope values in uint8 (0.1 dB steps up to 20 dB, 0.6 dB above), then 800 interaural delays in int16 (0.05 µs steps).
 
 ## SONICOM
 
