@@ -1,0 +1,11 @@
+{
+ "source": "https://github.com/opra-project/OPRA",
+ "commit": "0b88ecd4e2bef7cf69fd5d50f1d06fb586c10865",
+ "date": "2026-07-01",
+ "file": "dist/database_v1.jsonl",
+ "counts": {
+  "vendor": 714,
+  "eq": 12594,
+  "product": 6230
+ }
+}
