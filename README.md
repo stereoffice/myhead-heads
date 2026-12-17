@@ -10,6 +10,7 @@ MyHead does not download whole libraries any more. The analysis of every head wa
 - `v2/feat/reps.bin.gz`: the analysis of one representative head per family (100 families, 1.6 MB). A test starts with these.
 - `v2/feat/c000.bin.gz` … `c099.bin.gz`: the analysis of the other heads of each family (22 MB in all). They arrive in the background during the test, most plausible families first, and are kept on the device.
 - `v2/ir/c000.bin` …: the head-related impulse responses of each family, raw (48 kHz, 192 taps, 16-bit, both ears per direction). MyHead reads only what it needs with HTTP range requests: one direction per test sound, and the whole head chosen at the end.
+- `v2/ctf.bin.gz`: the diffuse-field average of each head (its response averaged over all directions, per ear, 48 points from 50 Hz to 20 kHz, 0.25 dB steps, 60 KB). MyHead removes it when playing a head, so that every head is heard diffuse-field equalised.
 
 Analysis records: 41,600 spectral-slope values in uint8 (0.1 dB steps up to 20 dB, 0.6 dB above), then 800 interaural delays in int16 (0.05 µs steps).
 
